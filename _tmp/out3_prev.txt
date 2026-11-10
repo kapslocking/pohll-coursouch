@@ -1,0 +1,163 @@
+[ctor] Vehicle(Generic, 2000) #1
+[ctor] Vehicle(MAN, 2015) #2
+[ctor] CargoVehicle(12.5 t)
+[ctor] Vehicle(Gazelle, 2018) #3
+[ctor] PassengerVehicle(12 seats)
+[ctor] Vehicle(BelAZ, 2020) #4
+[ctor] CargoVehicle(30 t)
+[ctor] DumpTruck(18 m3)
+[ctor] Vehicle(KAMAZ, 2017) #5
+[ctor] CargoVehicle(15 t)
+[ctor] DumpTruck(10.5 m3)
+[ctor] Vehicle(MAZ, 2019) #6
+[ctor] PassengerVehicle(45 seats)
+[ctor] Bus(diesel)
+[ctor] Vehicle(Volvo, 2021) #7
+[ctor] PassengerVehicle(52 seats)
+[ctor] Bus(gas)
+[ctor] Vehicle(AKSM, 2016) #8
+[ctor] PassengerVehicle(40 seats)
+[ctor] Trolleybus(600 V)
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 1
++-----+--------------+----------------+--------+------------+--------+--------------------+
+| #   | Type         | Brand          | Year   | Load       | Seats  | Feature            |
++-----+--------------+----------------+--------+------------+--------+--------------------+
+| 1   | Vehicle      | Generic        | 2000   | -          | -      | -                  |
+| 2   | Cargo        | MAN            | 2015   | 12.5 t     | -      | -                  |
+| 3   | Passenger    | Gazelle        | 2018   | -          | 12     | -                  |
+| 4   | Dump truck   | BelAZ          | 2020   | 30.0 t     | -      | body 18.0 m3       |
+| 5   | Dump truck   | KAMAZ          | 2017   | 15.0 t     | -      | body 10.5 m3       |
+| 6   | Bus          | MAZ            | 2019   | -          | 45     | fuel diesel        |
+| 7   | Bus          | Volvo          | 2021   | -          | 52     | fuel gas           |
+| 8   | Trolleybus   | AKSM           | 2016   | -          | 40     | 600 V              |
++-----+--------------+----------------+--------+------------+--------+--------------------+
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 2
+1) Vehicle: brand Generic, year 2000
+2) Cargo: brand MAN, year 2015, load 12.5 t
+3) Passenger: brand Gazelle, year 2018, seats 12
+4) Dump truck: brand BelAZ, year 2020, load 30 t, body volume 18 m3
+5) Dump truck: brand KAMAZ, year 2017, load 15 t, body volume 10.5 m3
+6) Bus: brand MAZ, year 2019, seats 45, fuel diesel
+7) Bus: brand Volvo, year 2021, seats 52, fuel gas
+8) Trolleybus: brand AKSM, year 2016, seats 40, voltage 600 V
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 3
+Object number: 4
+Dump truck: brand BelAZ, year 2020, load 30 t, body volume 18 m3
+What to change?
+1 - Brand
+2 - Year
+3 - Load capacity
+4 - Body volume
+0 - cancel
+Field: 3
+New load capacity, t: 45
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 3
+Object number: 1
+Vehicle: brand Generic, year 2000
+What to change?
+1 - Brand
+2 - Year
+0 - cancel
+Field: 2
+New year: -5
+The value must be positive.
+New year: 1999
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 3
+Object number: 7
+Bus: brand Volvo, year 2021, seats 52, fuel gas
+What to change?
+1 - Brand
+2 - Year
+3 - Seats
+4 - Fuel type
+0 - cancel
+Field: 4
+New fuel type: CNG
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 1
++-----+--------------+----------------+--------+------------+--------+--------------------+
+| #   | Type         | Brand          | Year   | Load       | Seats  | Feature            |
++-----+--------------+----------------+--------+------------+--------+--------------------+
+| 1   | Vehicle      | Generic        | 1999   | -          | -      | -                  |
+| 2   | Cargo        | MAN            | 2015   | 12.5 t     | -      | -                  |
+| 3   | Passenger    | Gazelle        | 2018   | -          | 12     | -                  |
+| 4   | Dump truck   | BelAZ          | 2020   | 45.0 t     | -      | body 18.0 m3       |
+| 5   | Dump truck   | KAMAZ          | 2017   | 15.0 t     | -      | body 10.5 m3       |
+| 6   | Bus          | MAZ            | 2019   | -          | 45     | fuel diesel        |
+| 7   | Bus          | Volvo          | 2021   | -          | 52     | fuel CNG           |
+| 8   | Trolleybus   | AKSM           | 2016   | -          | 40     | 600 V              |
++-----+--------------+----------------+--------+------------+--------+--------------------+
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 4
+1 Vehicle  2 Cargo  3 Passenger  4 Dump truck  5 Bus  6 Trolleybus
+Type: 6
+[ctor] Vehicle() #9
+[ctor] PassengerVehicle()
+[ctor] Trolleybus()
+Brand: Trolza
+Year: 2023
+Seats: 48
+Voltage, V: 600
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 1
++-----+--------------+----------------+--------+------------+--------+--------------------+
+| #   | Type         | Brand          | Year   | Load       | Seats  | Feature            |
++-----+--------------+----------------+--------+------------+--------+--------------------+
+| 1   | Vehicle      | Generic        | 1999   | -          | -      | -                  |
+| 2   | Cargo        | MAN            | 2015   | 12.5 t     | -      | -                  |
+| 3   | Passenger    | Gazelle        | 2018   | -          | 12     | -                  |
+| 4   | Dump truck   | BelAZ          | 2020   | 45.0 t     | -      | body 18.0 m3       |
+| 5   | Dump truck   | KAMAZ          | 2017   | 15.0 t     | -      | body 10.5 m3       |
+| 6   | Bus          | MAZ            | 2019   | -          | 45     | fuel diesel        |
+| 7   | Bus          | Volvo          | 2021   | -          | 52     | fuel CNG           |
+| 8   | Trolleybus   | AKSM           | 2016   | -          | 40     | 600 V              |
+| 9   | Trolleybus   | Trolza         | 2023   | -          | 48     | 600 V              |
++-----+--------------+----------------+--------+------------+--------+--------------------+
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 5
+Cargo (with derived): 3, exactly CargoVehicle: 1, total load: 72.5 t
+Passenger (with derived): 5, buses: 2, total seats: 197
+Average seats: 39.4
+
+1 - table  2 - details  3 - edit  4 - add  5 - statistics  0 - exit
+> 0
+
+Deleting objects in reverse order:
+[dtor] Trolleybus: Trolza
+[dtor] PassengerVehicle: Trolza
+[dtor] Vehicle: Trolza (deleted 1 of 9)
+[dtor] Trolleybus: AKSM
+[dtor] PassengerVehicle: AKSM
+[dtor] Vehicle: AKSM (deleted 2 of 9)
+[dtor] Bus: Volvo
+[dtor] PassengerVehicle: Volvo
+[dtor] Vehicle: Volvo (deleted 3 of 9)
+[dtor] Bus: MAZ
+[dtor] PassengerVehicle: MAZ
+[dtor] Vehicle: MAZ (deleted 4 of 9)
+[dtor] DumpTruck: KAMAZ
+[dtor] CargoVehicle: KAMAZ
+[dtor] Vehicle: KAMAZ (deleted 5 of 9)
+[dtor] DumpTruck: BelAZ
+[dtor] CargoVehicle: BelAZ
+[dtor] Vehicle: BelAZ (deleted 6 of 9)
+[dtor] PassengerVehicle: Gazelle
+[dtor] Vehicle: Gazelle (deleted 7 of 9)
+[dtor] CargoVehicle: MAN
+[dtor] Vehicle: MAN (deleted 8 of 9)
+[dtor] Vehicle: Generic (deleted 9 of 9)
+Created: 9, destroyed: 9

@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "output": "diagram.typ",
+  "autoExport": true,
+  "style": {
+    "styleVersion": 2,
+    "name": "GOST",
+    "font": [
+      "Times New Roman",
+      "Liberation Serif",
+      "serif"
+    ],
+    "fontSize": 13.0,
+    "nameFontSize": 14.0,
+    "stereotypeFontSize": 11.0,
+    "lineHeight": 18.0,
+    "paddingX": 8.0,
+    "paddingY": 4.0,
+    "borderWidth": 1.0,
+    "cornerRadius": 0.0,
+    "nameBold": true,
+    "kindBadge": false,
+    "colors": {
+      "text": "#000000",
+      "border": "#000000",
+      "fill": "#ffffff",
+      "headerFill": "#ffffff",
+      "edge": "#000000",
+      "badge": "#add1b2"
+    },
+    "orthogonalEdges": false,
+    "edgeMergeTargets": true,
+    "edgeEditable": false,
+    "edgeClearance": 12.0,
+    "edgePortSpacing": 20.0,
+    "edgeBendPenalty": 24.0,
+    "edgeSourceSide": "top",
+    "edgeTargetSide": "bottom",
+    "edgeWidth": 1.0,
+    "arrowSize": 12.0,
+    "edgeDashLength": 6.0,
+    "edgeDashGap": 4.0,
+    "interfaceHidesAttributes": true,
+    "showStereotype": true,
+    "templateNotation": "corner",
+    "memberIconStyle": "text",
+    "showMethodParams": true,
+    "showMethodReturnType": true
+  },
+  "positions": {
+    "class_goalie": {
+      "x": 319.5868090107299,
+      "y": 835.0348029864865
+    },
+    "class_player": {
+      "x": 912.0161362199374,
+      "y": 6.538669904244671
+    },
+    "class_skater": {
+      "x": 1590.592480599663,
+      "y": 863.0838198053367
+    },
+    "class_team": {
+      "x": 2143.1224354765263,
+      "y": 9.156103225921129
+    },
+    "struct_date": {
+      "x": 400.1834660671227,
+      "y": 53.749816383141024
+    },
+    "struct_goalie_season": {
+      "x": 89.09617016927416,
+      "y": 430.70536436899465
+    },
+    "struct_skater_season": {
+      "x": 2141.1437326939727,
+      "y": 515.5370314793922
+    }
+  },
+  "collapsed": {
+    "class_goalie": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_player": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_skater": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_team": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_date": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_goalie_season": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_skater_season": {
+      "attributes": false,
+      "methods": false
+    }
+  },
+  "hidden": {
+    "class_goalie": false,
+    "class_player": false,
+    "class_skater": false,
+    "class_team": false,
+    "struct_date": false,
+    "struct_goalie_season": false,
+    "struct_skater_season": false
+  },
+  "connections": [],
+  "notes": []
+}
