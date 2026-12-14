@@ -1,0 +1,4 @@
+[submodule "bsuir-core"]
+	path = bsuir-core
+	url = https://github.com/chibixar/bsuir-core.git
+	branch = feat/i18n-be

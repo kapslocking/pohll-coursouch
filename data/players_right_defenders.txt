@@ -1,0 +1,5 @@
+# Roster: RightDefender
+# No   Surname      Name         BirthDate      Position           Height   Weight   Hand    Status      Active   ContractEnd
+   6   Sokolov        Pavel          03.10.1998     RightDefender       186    90   Right     Injured       Yes     30.06.2028
+  44   Zhukov         Denis          08.11.2000     RightDefender       190    94   Right     Ready         Yes     30.06.2027
+  77   Melnik         Artur          30.07.2006     RightDefender       180    79   Right     Ready         Yes     30.06.2028

@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2121" width="210mm" height="297mm">
+    <style>
+        rect, polygon, path, line, circle, polyline { fill: none; stroke: black; stroke-width: 1.5; }
+        text { font-family: Arial, sans-serif; font-size: 14px; fill: black; stroke: none; text-anchor: middle; }
+        .s { font-size: 11px; }
+        .t { font-size: 10px; }
+        .l { text-anchor: start; }
+        .r { text-anchor: end; }
+        .d { stroke-dasharray: 2,4; }
+        .bg { fill: white; stroke: none; }
+    </style>
+    <rect class="bg" x="0" y="0" width="1500" height="2121"/>
+
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0,0 L 10,5 L 0,10 Z" style="fill: black; stroke: none;" />
+        </marker>
+        <!-- TERMINAL W=240 H=60 -->
+        <rect id="term" x="-120" y="-30" width="240" height="60" rx="30" ry="30" />
+        <!-- PROCESS W=240 H=120 -->
+        <rect id="rect" x="-120" y="-60" width="240" height="120" />
+        <!-- PREDEFINED PROCESS W=240 H=120 -->
+        <g id="proc">
+            <rect x="-120" y="-60" width="240" height="120" />
+            <line x1="-90" x2="-90" y1="-60" y2="60" />
+            <line x1="90" x2="90" y1="-60" y2="60" />
+        </g>
+        <!-- DECISION W=240 H=120 -->
+        <polygon id="rhomb" points="0,-60 120,0 0,60 -120,0" />
+        <!-- I/O W=240 H=120 -->
+        <polygon id="io" points="-90,-60 120,-60 90,60 -120,60" />
+        <!-- CONNECTOR R=25 -->
+        <circle id="conn" cx="0" cy="0" r="25" />
+    </defs>
+
+    <!-- ================= COLUMN 1 (X=250) ================= -->
+    <!-- 1. Terminal: Начало -->
+    <g transform="translate(250,80)">
+        <use href="#term"/>
+        <text y="5">Начало</text>
+    </g>
+    <path d="M 250,110 L 250,155" marker-end="url(#arrow)"/>
+
+    <!-- 2. Variables Declaration -->
+    <g transform="translate(250,220)">
+        <use href="#rect"/>
+        <text class="s" y="-30">Вх: targetNumber (int)</text>
+        <text class="s" y="-10">Вых: отчет кандидатов в консоль</text>
+        <text class="s" y="10">Лок: target, targetPos, targetRating,</text>
+        <text class="s" y="30">candidates, candCount, topLimit, delta</text>
+    </g>
+    <path d="M 250,280 L 250,355" marker-end="url(#arrow)"/>
+
+    <!-- 3. Predefined Process: getByNumber -->
+    <g transform="translate(250,420)">
+        <use href="#proc"/>
+        <text class="s" y="-15">вызов метода</text>
+        <text class="s" y="5">target = getByNumber</text>
+        <text class="s" y="25">(targetNumber)</text>
+    </g>
+    <path d="M 250,480 L 250,555" marker-end="url(#arrow)"/>
+
+    <!-- 4. Decision: target == nullptr? -->
+    <g transform="translate(250,620)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">target == nullptr?</text>
+    </g>
+    <!-- Да -> Connector A -->
+    <text class="s" x="385" y="612">Да</text>
+    <path d="M 370,620 L 420,620" marker-end="url(#arrow)"/>
+    <g transform="translate(450,620)">
+        <use href="#conn"/>
+        <text y="5">А</text>
+    </g>
+    <!-- Нет -> Continue down -->
+    <text class="s" x="265" y="700">Нет</text>
+    <path d="M 250,680 L 250,755" marker-end="url(#arrow)"/>
+
+    <!-- 5. Process: Extract target info & init -->
+    <g transform="translate(250,820)">
+        <use href="#rect"/>
+        <text class="s" y="-30">Присв. targetPos = target-&gt;position</text>
+        <text class="s" y="-10">Присв. targetRating = target-&gt;rating()</text>
+        <text class="s" y="10">Инициализ. candCount = 0</text>
+        <text class="s" y="30">Инициализ. счетчика i = 0</text>
+    </g>
+    <path d="M 250,880 L 250,955" marker-end="url(#arrow)"/>
+
+    <!-- 6. Decision: i < count? -->
+    <g transform="translate(250,1020)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">i &lt; count?</text>
+    </g>
+    <!-- Нет -> Connector B -->
+    <text class="s" x="385" y="1012">Нет</text>
+    <path d="M 370,1020 L 420,1020" marker-end="url(#arrow)"/>
+    <g transform="translate(450,1020)">
+        <use href="#conn"/>
+        <text y="5">Б</text>
+    </g>
+    <!-- Да -> Continue down -->
+    <text class="s" x="265" y="1100">Да</text>
+    <path d="M 250,1080 L 250,1155" marker-end="url(#arrow)"/>
+
+    <!-- 7. Decision: Candidate matching -->
+    <g transform="translate(250,1220)">
+        <use href="#rhomb"/>
+        <text class="t" y="-15">players[i]-&gt;num != targetNumber &amp;&amp;</text>
+        <text class="t" y="5">pos == targetPos &amp;&amp; status == Ready</text>
+        <text class="t" y="25">&amp;&amp; active == true?</text>
+    </g>
+    <!-- Да -> Add candidate -->
+    <text class="s" x="265" y="1300">Да</text>
+    <path d="M 250,1280 L 250,1355" marker-end="url(#arrow)"/>
+
+    <!-- Нет -> Skip candidate (joins before i++) -->
+    <text class="s" x="110" y="1212">Нет</text>
+    <path d="M 130,1220 L 70,1220 L 70,1580 L 250,1580"/>
+
+    <!-- 8. Process: Add candidate to array -->
+    <g transform="translate(250,1420)">
+        <use href="#rect"/>
+        <text class="s" y="-20">Присв. candidates[candCount] =</text>
+        <text class="s" y="0">       players[i]</text>
+        <text class="s" y="20">Инкремент candCount++</text>
+    </g>
+    <path d="M 250,1480 L 250,1615" marker-end="url(#arrow)"/>
+
+    <!-- 9. Process: i++ -->
+    <g transform="translate(250,1680)">
+        <use href="#rect"/>
+        <text class="s" y="5">Инкремент счетчика i++</text>
+    </g>
+    <!-- Loop return to i < count -->
+    <path d="M 250,1740 L 250,1780 L 50,1780 L 50,920 L 250,920"/>
+
+    <!-- ================= COLUMN 2 (X=750) ================= -->
+    <!-- Connector B -->
+    <g transform="translate(750,80)">
+        <use href="#conn"/>
+        <text y="5">Б</text>
+    </g>
+    <path d="M 750,105 L 750,175" marker-end="url(#arrow)"/>
+
+    <!-- 10. Decision: candCount == 0? -->
+    <g transform="translate(750,240)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">candCount == 0?</text>
+    </g>
+    <!-- Да -> Connector V -->
+    <text class="s" x="885" y="232">Да</text>
+    <path d="M 870,240 L 920,240" marker-end="url(#arrow)"/>
+    <g transform="translate(950,240)">
+        <use href="#conn"/>
+        <text y="5">В</text>
+    </g>
+    <!-- Нет -> Init sort -->
+    <text class="s" x="765" y="320">Нет</text>
+    <path d="M 750,300 L 750,375" marker-end="url(#arrow)"/>
+
+    <!-- 11. Process: Outer sort loop init -->
+    <g transform="translate(750,440)">
+        <use href="#rect"/>
+        <text class="s" y="5">Инициализ. счетчика i = 0</text>
+    </g>
+    <path d="M 750,500 L 750,575" marker-end="url(#arrow)"/>
+
+    <!-- 12. Decision: Outer sort loop header -->
+    <g transform="translate(750,640)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">i &lt; candCount - 1?</text>
+    </g>
+    <!-- Нет -> Connector G -->
+    <text class="s" x="885" y="632">Нет</text>
+    <path d="M 870,640 L 920,640" marker-end="url(#arrow)"/>
+    <g transform="translate(950,640)">
+        <use href="#conn"/>
+        <text y="5">Г</text>
+    </g>
+    <!-- Да -> Init j -->
+    <text class="s" x="765" y="720">Да</text>
+    <path d="M 750,700 L 750,775" marker-end="url(#arrow)"/>
+
+    <!-- 13. Process: Inner sort loop init -->
+    <g transform="translate(750,840)">
+        <use href="#rect"/>
+        <text class="s" y="5">Инициализ. счетчика j = 0</text>
+    </g>
+    <path d="M 750,900 L 750,975" marker-end="url(#arrow)"/>
+
+    <!-- 14. Decision: Inner sort loop header -->
+    <g transform="translate(750,1040)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">j &lt; candCount - 1 - i?</text>
+    </g>
+    <!-- Да -> Compare ratings -->
+    <text class="s" x="765" y="1120">Да</text>
+    <path d="M 750,1100 L 750,1175" marker-end="url(#arrow)"/>
+    <!-- Нет -> Exit inner loop to i++ -->
+    <text class="s" x="610" y="1032">Нет</text>
+    <path d="M 630,1040 L 570,1040 L 570,1860 L 750,1860"/>
+
+    <!-- 15. Decision: Compare ratings -->
+    <g transform="translate(750,1240)">
+        <use href="#rhomb"/>
+        <text class="t" y="-10">candidates[j]-&gt;rating() &lt;</text>
+        <text class="t" y="10">candidates[j+1]-&gt;rating()?</text>
+    </g>
+    <!-- Да -> Swap -->
+    <text class="s" x="765" y="1320">Да</text>
+    <path d="M 750,1300 L 750,1375" marker-end="url(#arrow)"/>
+    <!-- Нет -> Skip swap to j++ -->
+    <text class="s" x="885" y="1232">Нет</text>
+    <path d="M 870,1240 L 910,1240 L 910,1660 L 750,1660"/>
+
+    <!-- 16. Process: Swap candidates -->
+    <g transform="translate(750,1440)">
+        <use href="#rect"/>
+        <text class="s" y="-20">Присв. temp = candidates[j]</text>
+        <text class="s" y="0">Присв. cand[j] = cand[j+1]</text>
+        <text class="s" y="20">Присв. cand[j+1] = temp</text>
+    </g>
+    <path d="M 750,1500 L 750,1675" marker-end="url(#arrow)"/>
+
+    <!-- 17. Process: j++ -->
+    <g transform="translate(750,1740)">
+        <use href="#rect"/>
+        <text class="s" y="5">Инкремент счетчика j++</text>
+    </g>
+    <!-- Loop return to j header -->
+    <path d="M 750,1800 L 750,1825 L 930,1825 L 930,940 L 750,940"/>
+
+    <!-- 18. Process: i++ -->
+    <g transform="translate(750,1940)">
+        <use href="#rect"/>
+        <text class="s" y="5">Инкремент счетчика i++</text>
+    </g>
+    <!-- Loop return to i header -->
+    <path d="M 750,2000 L 750,2035 L 550,2035 L 550,540 L 750,540"/>
+
+    <!-- ================= COLUMN 3 (X=1250) ================= -->
+    <!-- Connector G -->
+    <g transform="translate(1250,80)">
+        <use href="#conn"/>
+        <text y="5">Г</text>
+    </g>
+    <path d="M 1250,105 L 1250,155" marker-end="url(#arrow)"/>
+
+    <!-- 19. I/O: Print Report Header -->
+    <g transform="translate(1250,220)">
+        <use href="#io"/>
+        <text class="s" y="-20">Вывод заголовка отчета:</text>
+        <text class="s" y="0">target-&gt;number, surname, name,</text>
+        <text class="s" y="20">targetPos, targetRating</text>
+    </g>
+    <path d="M 1250,280 L 1250,335" marker-end="url(#arrow)"/>
+
+    <!-- 20. Process: Set topLimit and i=0 -->
+    <g transform="translate(1250,400)">
+        <use href="#rect"/>
+        <text class="s" y="-20">Присв. topLimit = candCount</text>
+        <text class="s" y="0">Если topLimit &gt; 3: topLimit = 3</text>
+        <text class="s" y="20">Инициализ. счетчика i = 0</text>
+    </g>
+    <path d="M 1250,460 L 1250,515" marker-end="url(#arrow)"/>
+
+    <!-- 21. Decision: Output loop header -->
+    <g transform="translate(1250,580)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">i &lt; topLimit?</text>
+    </g>
+    <!-- Да -> Calc delta -->
+    <text class="s" x="1265" y="660">Да</text>
+    <path d="M 1250,640 L 1250,695" marker-end="url(#arrow)"/>
+    <!-- Нет -> Route to Конец -->
+    <text class="s" x="1110" y="572">Нет</text>
+    <path d="M 1130,580 L 1070,580 L 1070,1880 L 1250,1880"/>
+
+    <!-- 22. Process: Calc delta -->
+    <g transform="translate(1250,760)">
+        <use href="#rect"/>
+        <text class="s" y="-15">Присв. delta =</text>
+        <text class="s" y="5">   candidates[i]-&gt;rating() -</text>
+        <text class="s" y="25">   targetRating</text>
+    </g>
+    <path d="M 1250,820 L 1250,875" marker-end="url(#arrow)"/>
+
+    <!-- 23. I/O: Print Candidate Row -->
+    <g transform="translate(1250,940)">
+        <use href="#io"/>
+        <text class="s" y="-20">Вывод строки кандидата:</text>
+        <text class="s" y="0">i+1, num, surname, name,</text>
+        <text class="s" y="20">status, rating, delta</text>
+    </g>
+    <path d="M 1250,1000 L 1250,1055" marker-end="url(#arrow)"/>
+
+    <!-- 24. Process: i++ -->
+    <g transform="translate(1250,1120)">
+        <use href="#rect"/>
+        <text class="s" y="5">Инкремент счетчика i++</text>
+    </g>
+    <!-- Loop return to i < topLimit -->
+    <path d="M 1250,1180 L 1250,1210 L 1430,1210 L 1430,490 L 1250,490"/>
+
+    <!-- Error Exit A (target == nullptr) -->
+    <g transform="translate(1250,1310)">
+        <use href="#conn"/>
+        <text y="5">А</text>
+    </g>
+    <path d="M 1250,1335 L 1250,1385" marker-end="url(#arrow)"/>
+    <g transform="translate(1250,1450)">
+        <use href="#io"/>
+        <text class="s" y="-10">Вывод в консоль:</text>
+        <text class="s" y="10">«Player not found»</text>
+    </g>
+    <path d="M 1250,1510 L 1250,1540 L 1390,1540 L 1390,1920 L 1250,1920"/>
+
+    <!-- Error Exit V (candCount == 0) -->
+    <g transform="translate(1250,1600)">
+        <use href="#conn"/>
+        <text y="5">В</text>
+    </g>
+    <path d="M 1250,1625 L 1250,1665" marker-end="url(#arrow)"/>
+    <g transform="translate(1250,1730)">
+        <use href="#io"/>
+        <text class="s" y="-10">Вывод в консоль:</text>
+        <text class="s" y="10">«No replacements found»</text>
+    </g>
+    <path d="M 1250,1790 L 1250,1920"/>
+
+    <!-- Terminal: Конец -->
+    <path d="M 1250,1880 L 1250,1965" marker-end="url(#arrow)"/>
+    <g transform="translate(1250,2000)">
+        <use href="#term"/>
+        <text y="5">Конец</text>
+    </g>
+</svg>

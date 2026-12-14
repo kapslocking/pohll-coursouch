@@ -1,0 +1,10 @@
+# Seasonal Statistics: Right Defenders
+# All columns are separated by 2 or more spaces.
+# No   Year    Games    Goals    Assists    PlusMinus    BlockedShots    Penalties
+   6   2023       60        4         20           +6              38           36
+   6   2024       58        6         22           +8              40           30
+   6   2025       27        2          9           +2              20           16
+  44   2023       64        5         22          +15              55           48
+  44   2024       61        7         26          +19              58           52
+  44   2025       63        6         30          +16              62           44
+  77   2025       31        1          6           +3              25           10

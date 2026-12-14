@@ -1,0 +1,6 @@
+# Roster: RightForward
+# No   Surname      Name         BirthDate      Position           Height   Weight   Hand    Status      Active   ContractEnd
+  24   Egorov         Nikita         25.06.2002     RightForward        183    85   Left      Ready         Yes     30.06.2027
+  28   Titov          Sergei         22.04.1996     RightForward        190    95   Left      Ready         Yes     31.12.2026
+  37   Rybakov        Danil          15.03.2004     RightForward        181    81   Right     Ready         No      30.06.2027
+  88   Krylov         Egor           01.01.2007     RightForward        179    76   Left      Ready         No      30.06.2029

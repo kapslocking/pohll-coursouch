@@ -1,0 +1,10 @@
+# Seasonal Statistics: Goalies
+# All columns are separated by 2 or more spaces.
+# No   Year    Games    Minutes    Shots    GoalsAgainst    Shutouts
+   1   2023       20       1100      510              52           1
+   1   2024       18       1020      470              47           1
+   1   2025       18       1050      490              44           1
+  30   2023       41       2400     1100              98           3
+  30   2024       44       2580     1180             101           4
+  30   2025       40       2350     1050              84           5
+  35   2025        4        240      105              12           0

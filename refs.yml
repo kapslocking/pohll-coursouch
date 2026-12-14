@@ -1,0 +1,78 @@
+teamsnap-web:
+  type: Web
+  title: "TeamSnap : Team Management Platform"
+  language: en
+  url:
+    value: "https://www.teamsnap.com/"
+    date: "2026-10-15"
+
+instat-web:
+  type: Web
+  title: "InStat Hockey : Sports Analytics Platform"
+  language: en
+  url:
+    value: "https://instatsport.com/hockey"
+    date: "2026-10-15"
+
+lutsik-oop:
+  type: Book
+  title: "Объектно-ориентированное программирование на языке C++ : учебное пособие"
+  author:
+    - "Луцик, Ю. А."
+    - "Комличенко, В. Н."
+  language: ru
+  date: "2008"
+  page-total: 266
+  publisher:
+    name: "БГУИР"
+    location: "Минск"
+
+stroustrup-tour:
+  type: Book
+  title: "Язык программирования C++. Краткий курс"
+  author: "Страуструп, Б."
+  language: ru
+  edition: 2
+  date: "2019"
+  page-total: 320
+  publisher:
+    name: "Вильямс"
+    location: "Москва"
+
+deitel-cpp:
+  type: Book
+  title: "Как программировать на C++"
+  author:
+    - "Дейтел, Х."
+    - "Дейтел, П."
+  language: ru
+  edition: 8
+  date: "2021"
+  page-total: 1032
+  publisher:
+    name: "Бином"
+    location: "Москва"
+
+booch-ooad:
+  type: Book
+  title: "Объектно-ориентированный анализ и проектирование с примерами приложений на C++"
+  author: "Буч, Г."
+  language: ru
+  edition: 3
+  date: "2020"
+  page-total: 496
+  publisher:
+    name: "Вильямс"
+    location: "Москва"
+
+schildt-cpp:
+  type: Book
+  title: "C++ : базовый курс"
+  author: "Шилдт, Г."
+  language: ru
+  edition: 3
+  date: "2019"
+  page-total: 620
+  publisher:
+    name: "Диалектика"
+    location: "Москва ; Санкт-Петербург"

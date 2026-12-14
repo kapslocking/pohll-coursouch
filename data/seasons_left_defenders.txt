@@ -1,0 +1,11 @@
+# Seasonal Statistics: Left Defenders
+# All columns are separated by 2 or more spaces.
+# No   Year    Games    Goals    Assists    PlusMinus    BlockedShots    Penalties
+   4   2023       62        6         25          +14              48           40
+   4   2024       63        8         28          +18              52           44
+   4   2025       60        5         24          +10              45           38
+  21   2024       44        8         10           +5              30           12
+  21   2025       58       14         19          +12              42           14
+  55   2023       64        9         21           +8              65           66
+  55   2024       62        7         26          +11              70           72
+  55   2025       61        8         24           +9              68           60

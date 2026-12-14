@@ -1,0 +1,5 @@
+# Roster: LeftDefender
+# No   Surname      Name         BirthDate      Position           Height   Weight   Hand    Status      Active   ContractEnd
+   4   Karpov         Ilya           17.02.1995     LeftDefender        192    97   Left      Ready         Yes     31.12.2026
+  21   Belov          Timofey        09.11.2003     LeftDefender        182    83   Left      Ready         Yes     30.06.2029
+  55   Bondar         Stepan         12.12.1993     LeftDefender        195   100   Left      Ready         Yes     30.04.2027

@@ -1,0 +1,22 @@
+# Build artifacts
+build/
+*.o
+*.obj
+*.exe
+*.out
+
+# LibreOffice lock files
+.~lock.*
+
+# Python cache
+__pycache__/
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Scratch
+scratch/

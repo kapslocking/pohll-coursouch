@@ -1,0 +1,5 @@
+# Roster: Goalie
+# No   Surname      Name         BirthDate      Position           Height   Weight   Hand    Status      Active   ContractEnd
+   1   Lobanov        Artem          11.01.2001     Goalie              186    88   Right     Ready         Yes     30.06.2028
+  30   Smirnov        Andrei         02.09.1997     Goalie              189    91   Left      Ready         Yes     30.06.2027
+  35   Tikhonov       Gleb           20.05.2005     Goalie              188    84   Left      Ready         No      30.06.2027

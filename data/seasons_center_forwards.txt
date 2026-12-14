@@ -1,0 +1,12 @@
+# Seasonal Statistics: Center Forwards
+# All columns are separated by 2 or more spaces.
+# No   Year    Games    Goals    Assists    PlusMinus    SOG    GWG    FOWon    FOTotal    Penalties
+   9   2023       55       12         15           +6    110      2      450        820           40
+   9   2024       60       14         20           +9    125      4      510        900           36
+   9   2025       52        9         13           +4    105      1      420        780           30
+  11   2023       58       22         18          +14    160      5      580       1020           20
+  11   2024       61       25         22          +18    175      6      620       1080           16
+  11   2025       59       19         24          +11    150      3      590       1040           18
+  19   2023       63       28         33          +21    190      7      640       1100           14
+  19   2024       62       24         36          +25    185      5      660       1120           12
+  19   2025       60       30         31          +22    200      8      680       1150           16

@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2121" width="210mm" height="297mm">
+    <style>
+        rect, polygon, path, line, circle, polyline { fill: none; stroke: black; stroke-width: 1.5; }
+        text { font-family: Arial, sans-serif; font-size: 14px; fill: black; stroke: none; text-anchor: middle; }
+        .s { font-size: 11px; }
+        .t { font-size: 10px; }
+        .l { text-anchor: start; }
+        .r { text-anchor: end; }
+        .d { stroke-dasharray: 2,4; }
+        .bg { fill: white; stroke: none; }
+    </style>
+    <rect class="bg" x="0" y="0" width="1500" height="2121"/>
+
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0,0 L 10,5 L 0,10 Z" style="fill: black; stroke: none;" />
+        </marker>
+        <rect id="term" x="-120" y="-30" width="240" height="60" rx="30" ry="30" />
+        <rect id="rect" x="-120" y="-60" width="240" height="120" />
+        <g id="proc">
+            <rect x="-120" y="-60" width="240" height="120" />
+            <line x1="-90" x2="-90" y1="-60" y2="60" />
+            <line x1="90" x2="90" y1="-60" y2="60" />
+        </g>
+        <polygon id="rhomb" points="0,-60 120,0 0,60 -120,0" />
+        <polygon id="io" points="-90,-60 120,-60 90,60 -120,60" />
+        <circle id="conn" cx="0" cy="0" r="25" />
+    </defs>
+
+    <!-- ================= COLUMN 1 (X=250) ================= -->
+    <!-- 1. Terminal: Начало -->
+    <g transform="translate(250,80)">
+        <use href="#term"/>
+        <text y="5">Начало</text>
+    </g>
+    <path d="M 250,110 L 250,155" marker-end="url(#arrow)"/>
+
+    <!-- 2. Variables Declaration -->
+    <g transform="translate(250,220)">
+        <use href="#rect"/>
+        <text class="s" y="-30">Вх: criteria (строка)</text>
+        <text class="s" y="-10">Вых: result (объект Team)</text>
+        <text class="s" y="10">Лок: fieldChoice, field, opChoice, op,</text>
+        <text class="s" y="30">val, currentCrit, fullCrit, repeatChoice</text>
+    </g>
+    <path d="M 250,280 L 250,355" marker-end="url(#arrow)"/>
+
+    <!-- 3. I/O: Select field -->
+    <g transform="translate(250,420)">
+        <use href="#io"/>
+        <text class="s" y="-15">Вывод меню полей (1-22)</text>
+        <text class="s" y="15">Ввод значения fieldChoice</text>
+    </g>
+    <path d="M 250,480 L 250,555" marker-end="url(#arrow)"/>
+
+    <!-- 4. Decision: Field validation -->
+    <g transform="translate(250,620)">
+        <use href="#rhomb"/>
+        <text class="s" y="-10">fieldChoice &lt; 1 ||</text>
+        <text class="s" y="10">fieldChoice &gt; FIELD_COUNT?</text>
+    </g>
+    <!-- Да -> Connector A (error) -->
+    <text class="s" x="385" y="612">Да</text>
+    <path d="M 370,620 L 420,620" marker-end="url(#arrow)"/>
+    <g transform="translate(450,620)">
+        <use href="#conn"/>
+        <text y="5">А</text>
+    </g>
+    <!-- Нет -> Continue -->
+    <text class="s" x="265" y="700">Нет</text>
+    <path d="M 250,680 L 250,755" marker-end="url(#arrow)"/>
+
+    <!-- 5. Process & I/O: Select operator -->
+    <g transform="translate(250,820)">
+        <use href="#rect"/>
+        <text class="s" y="-30">Присв. field = (Field)fieldChoice</text>
+        <text class="s" y="-10">Вывод меню операций Op (1-7)</text>
+        <text class="s" y="10">Ввод значения opChoice</text>
+        <text class="s" y="30">Присв. op = (Op)opChoice</text>
+    </g>
+    <path d="M 250,880 L 250,955" marker-end="url(#arrow)"/>
+
+    <!-- 6. I/O: Input target value -->
+    <g transform="translate(250,1020)">
+        <use href="#io"/>
+        <text class="s" y="-10">Ввод эталонного</text>
+        <text class="s" y="10">значения val (строка)</text>
+    </g>
+    <path d="M 250,1080 L 250,1155" marker-end="url(#arrow)"/>
+
+    <!-- 7. Process: Build currentCrit -->
+    <g transform="translate(250,1220)">
+        <use href="#rect"/>
+        <text class="s" y="-15">Присв. currentCrit =</text>
+        <text class="s" y="5">   fieldName(field) + " " +</text>
+        <text class="s" y="25">   opName(op) + " " + val</text>
+    </g>
+    <path d="M 250,1280 L 250,1355" marker-end="url(#arrow)"/>
+
+    <!-- 8. Decision: criteria.empty()? -->
+    <g transform="translate(250,1420)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">criteria.empty() == true?</text>
+    </g>
+    <!-- Да -> fullCrit = currentCrit -->
+    <text class="s" x="265" y="1500">Да</text>
+    <path d="M 250,1480 L 250,1555" marker-end="url(#arrow)"/>
+    <!-- Нет -> fullCrit = criteria + currentCrit -->
+    <text class="s" x="385" y="1412">Нет</text>
+    <path d="M 370,1420 L 430,1420 L 430,1720 L 250,1720"/>
+
+    <!-- 9. Process: fullCrit = currentCrit -->
+    <g transform="translate(250,1620)">
+        <use href="#rect"/>
+        <text class="s" y="5">Присв. fullCrit = currentCrit</text>
+    </g>
+    <path d="M 250,1680 L 250,1755"/>
+
+    <!-- 10. Process: append criteria -->
+    <g transform="translate(250,1820)">
+        <use href="#rect"/>
+        <text class="s" y="-10">Присв. fullCrit =</text>
+        <text class="s" y="10">   criteria + "; " + currentCrit</text>
+    </g>
+    <path d="M 250,1880 L 250,1955" marker-end="url(#arrow)"/>
+
+    <!-- Connector B -->
+    <g transform="translate(250,1990)">
+        <use href="#conn"/>
+        <text y="5">Б</text>
+    </g>
+
+    <!-- ================= COLUMN 2 (X=750) ================= -->
+    <!-- Connector B -->
+    <g transform="translate(750,80)">
+        <use href="#conn"/>
+        <text y="5">Б</text>
+    </g>
+    <path d="M 750,105 L 750,175" marker-end="url(#arrow)"/>
+
+    <!-- 11. Process: Init Team result and loop -->
+    <g transform="translate(750,240)">
+        <use href="#rect"/>
+        <text class="s" y="-15">Инициализ. объекта Team result</text>
+        <text class="s" y="15">Инициализ. счетчика i = 0</text>
+    </g>
+    <path d="M 750,300 L 750,375" marker-end="url(#arrow)"/>
+
+    <!-- 12. Decision: i < count? -->
+    <g transform="translate(750,440)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">i &lt; count?</text>
+    </g>
+    <!-- Нет -> Connector V -->
+    <text class="s" x="885" y="432">Нет</text>
+    <path d="M 870,440 L 920,440" marker-end="url(#arrow)"/>
+    <g transform="translate(950,440)">
+        <use href="#conn"/>
+        <text y="5">В</text>
+    </g>
+    <!-- Да -> Check match -->
+    <text class="s" x="765" y="520">Да</text>
+    <path d="M 750,500 L 750,575" marker-end="url(#arrow)"/>
+
+    <!-- 13. Decision: matches? -->
+    <g transform="translate(750,640)">
+        <use href="#rhomb"/>
+        <text class="s" y="-10">matches(*players[i],</text>
+        <text class="s" y="10">field, op, val)?</text>
+    </g>
+    <!-- Да -> Add clone -->
+    <text class="s" x="765" y="720">Да</text>
+    <path d="M 750,700 L 750,775" marker-end="url(#arrow)"/>
+    <!-- Нет -> Skip to i++ -->
+    <text class="s" x="610" y="632">Нет</text>
+    <path d="M 630,640 L 570,640 L 570,980 L 750,980"/>
+
+    <!-- 14. Predefined Process: Clone and add -->
+    <g transform="translate(750,840)">
+        <use href="#proc"/>
+        <text class="s" y="-15">вызов players[i]-&gt;clone()</text>
+        <text class="s" y="5">вызов result.add</text>
+        <text class="s" y="25">(клонированный указатель)</text>
+    </g>
+    <path d="M 750,900 L 750,1035" marker-end="url(#arrow)"/>
+
+    <!-- 15. Process: i++ -->
+    <g transform="translate(750,1100)">
+        <use href="#rect"/>
+        <text class="s" y="5">Инкремент счетчика i++</text>
+    </g>
+    <!-- Loop return to i < count -->
+    <path d="M 750,1160 L 750,1190 L 550,1190 L 550,340 L 750,340"/>
+
+    <!-- Connector V -->
+    <g transform="translate(750,1320)">
+        <use href="#conn"/>
+        <text y="5">В</text>
+    </g>
+    <path d="M 750,1345 L 750,1415" marker-end="url(#arrow)"/>
+
+    <!-- 16. I/O: Output results -->
+    <g transform="translate(750,1480)">
+        <use href="#io"/>
+        <text class="s" y="-20">Вывод в консоль: fullCrit</text>
+        <text class="s" y="0">Вывод числа найденных: result.size()</text>
+        <text class="s" y="20">вызов result.print(cout)</text>
+    </g>
+    <path d="M 750,1540 L 750,1615" marker-end="url(#arrow)"/>
+
+    <!-- 17. Decision: result.size() > 0? -->
+    <g transform="translate(750,1680)">
+        <use href="#rhomb"/>
+        <text class="s" y="5">result.size() &gt; 0?</text>
+    </g>
+    <!-- Да -> Connector G -->
+    <text class="s" x="765" y="1760">Да</text>
+    <path d="M 750,1740 L 750,1815" marker-end="url(#arrow)"/>
+    <g transform="translate(750,1850)">
+        <use href="#conn"/>
+        <text y="5">Г</text>
+    </g>
+    <!-- Нет -> Connector D -->
+    <text class="s" x="885" y="1672">Нет</text>
+    <path d="M 870,1680 L 920,1680" marker-end="url(#arrow)"/>
+    <g transform="translate(950,1680)">
+        <use href="#conn"/>
+        <text y="5">Д</text>
+    </g>
+
+    <!-- ================= COLUMN 3 (X=1250) ================= -->
+    <!-- Connector G -->
+    <g transform="translate(1250,80)">
+        <use href="#conn"/>
+        <text y="5">Г</text>
+    </g>
+    <path d="M 1250,105 L 1250,175" marker-end="url(#arrow)"/>
+
+    <!-- 18. I/O: Ask repeat search -->
+    <g transform="translate(1250,240)">
+        <use href="#io"/>
+        <text class="s" y="-15">Вывод: «Сузить выборку? (y/n)»</text>
+        <text class="s" y="15">Ввод символа repeatChoice</text>
+    </g>
+    <path d="M 1250,300 L 1250,375" marker-end="url(#arrow)"/>
+
+    <!-- 19. Decision: repeatChoice == 'y'? -->
+    <g transform="translate(1250,440)">
+        <use href="#rhomb"/>
+        <text class="s" y="-10">repeatChoice == 'y' ||</text>
+        <text class="s" y="10">repeatChoice == 'Y'?</text>
+    </g>
+    <!-- Да -> Recursive call -->
+    <text class="s" x="1265" y="520">Да</text>
+    <path d="M 1250,500 L 1250,575" marker-end="url(#arrow)"/>
+    <!-- Нет -> askSave -->
+    <text class="s" x="1385" y="432">Нет</text>
+    <path d="M 1370,440 L 1420,440 L 1420,780 L 1250,780"/>
+
+    <!-- 20. Predefined Process: Recursive findStep -->
+    <g transform="translate(1250,640)">
+        <use href="#proc"/>
+        <text class="s" y="-15">рекурсивный вызов</text>
+        <text class="s" y="5">result = result.findStep</text>
+        <text class="s" y="25">(fullCrit)</text>
+    </g>
+    <path d="M 1250,700 L 1250,950"/>
+
+    <!-- 21. Predefined Process: askSave -->
+    <g transform="translate(1250,840)">
+        <use href="#proc"/>
+        <text class="s" y="-15">вызов метода</text>
+        <text class="s" y="5">result.askSave(fullCrit,</text>
+        <text class="s" y="25">DEFAULT_SEARCH_FILE)</text>
+    </g>
+    <path d="M 1250,900 L 1250,950"/>
+
+    <!-- Connector D enters here -->
+    <g transform="translate(1120,1020)">
+        <use href="#conn"/>
+        <text y="5">Д</text>
+    </g>
+    <path d="M 1145,1020 L 1250,1020 L 1250,1540"/>
+
+    <!-- Connector A enters here (invalid field) -->
+    <g transform="translate(1250,1130)">
+        <use href="#conn"/>
+        <text y="5">А</text>
+    </g>
+    <path d="M 1250,1155 L 1250,1215" marker-end="url(#arrow)"/>
+    <!-- I/O: Invalid field message -->
+    <g transform="translate(1250,1280)">
+        <use href="#io"/>
+        <text class="s" y="-10">Вывод в консоль:</text>
+        <text class="s" y="10">«Invalid field selection»</text>
+    </g>
+    <path d="M 1250,1340 L 1250,1540"/>
+
+    <!-- Shared return path to Terminal Конец -->
+    <text class="s" x="1295" y="1610">вернуть result</text>
+    <path d="M 1250,950 L 1250,1725" marker-end="url(#arrow)"/>
+
+    <!-- Terminal: Конец -->
+    <g transform="translate(1250,1760)">
+        <use href="#term"/>
+        <text y="5">Конец</text>
+    </g>
+</svg>

@@ -1,0 +1,5 @@
+# Roster: CenterForward
+# No   Surname      Name         BirthDate      Position           Height   Weight   Hand    Status      Active   ContractEnd
+   9   Volkov         Maksim         21.07.1996     CenterForward       181    82   Right     Ready         Yes     30.04.2027
+  11   Zakharov       Kirill         19.09.1999     CenterForward       178    80   Right     Ready         Yes     30.06.2027
+  19   Fedorov        Alexei         14.08.1994     CenterForward       187    92   Right     Ready         Yes     31.03.2027

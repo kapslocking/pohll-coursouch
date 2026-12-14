@@ -1,0 +1,6 @@
+# Roster: LeftForward
+# No   Surname      Name         BirthDate      Position           Height   Weight   Hand    Status      Active   ContractEnd
+  10   Novikov        Roman          05.05.1997     LeftForward         183    86   Left      Ready         Yes     30.06.2028
+  13   Gromov         Vlad           28.02.2001     LeftForward         185    87   Left      Suspended     Yes     30.06.2027
+  17   Orlov          Ivan           14.03.1999     LeftForward         184    86   Left      Ready         Yes     30.06.2028
+  71   Davydov        Matvey         07.07.2000     LeftForward         184    88   Left      Injured       Yes     30.06.2027
