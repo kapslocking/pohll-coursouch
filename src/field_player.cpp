@@ -160,7 +160,8 @@ std::string FieldPlayer::formatSkaterDynamics(int first, int second) const
     double diff = r2 - r1;
 
     std::ostringstream ss;
-    ss << " Season    Games   Goals   Assists    Points    Rating\n";
+    ss << " " << padRight("Season", 8) << padLeft("Games", 6) << padLeft("Goals", 7)
+       << padLeft("Assists", 11) << padLeft("Points", 7) << padLeft("Rating", 10) << '\n';
     ss << " " << padRight(seasonLabel(a.getYear()), 8)
        << padLeft(std::to_string(a.getGames()), 6)
        << padLeft(std::to_string(a.getGoals()), 7)

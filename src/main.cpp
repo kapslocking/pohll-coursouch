@@ -108,17 +108,18 @@ static void runRoleMenu(Deque<ConcretePlayer>& deq,
 {
     Menu<Deque<ConcretePlayer>> roleMenu("Role Menu: " + title, deq, "Back");
 
-    roleMenu.addItem("Print role table (DequeIterator)", [](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Print role table", [](Deque<ConcretePlayer>& d)
     {
         if (d.empty())
         {
             std::cout << "Deque is empty.\n";
             return;
         }
+        std::cout << '\n';
         Team::printRole(d, std::cout);
     });
 
-    roleMenu.addItem("Add player (with validation)", [&team, &undoStack, &title](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Add player", [&team, &undoStack, &title](Deque<ConcretePlayer>& d)
     {
         ConcretePlayer created = createPlayerInteractive<ConcretePlayer>(team);
         team.addToRole(d, undoStack, created);
@@ -153,12 +154,12 @@ static void runRoleMenu(Deque<ConcretePlayer>& deq,
         Team::findInRole(d, title);
     });
 
-    roleMenu.addItem("Sort role by field (Algorithms::sort)", [&team, &title](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Sort role by field", [&team, &title](Deque<ConcretePlayer>& d)
     {
         team.sortRole(d, title);
     });
 
-    roleMenu.addItem("Find best/worst players by metrics (STL algorithm)", [&team, &title](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Find best/worst players by metrics", [&team, &title](Deque<ConcretePlayer>& d)
     {
         team.findBestWorstInRole(d, title);
     });
@@ -175,39 +176,40 @@ static void runRoleMenu(Deque<ConcretePlayer>& deq,
         Team::showRatingChangeInRole(d, num);
     });
 
-    roleMenu.addItem("Undo last action in role (Stack)", [&team, &undoStack](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Undo last action in role", [&team, &undoStack](Deque<ConcretePlayer>& d)
     {
         team.undoRole(d, undoStack);
         std::cout << "Last action undone.\n";
     });
 
-    roleMenu.addItem("Save role deque to text file (TextFile)", [&defaultTextFile](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Save role deque to text file", [&defaultTextFile](Deque<ConcretePlayer>& d)
     {
         TextFile<ConcretePlayer> file(defaultTextFile);
         file.save(d);
         std::cout << "Deque saved to text file " << defaultTextFile << '\n';
     });
 
-    roleMenu.addItem("Load role deque from text file (TextFile)", [&team, &defaultTextFile, &title](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Load role deque from text file", [&team, &defaultTextFile, &title](Deque<ConcretePlayer>& d)
     {
         TextFile<ConcretePlayer> file(defaultTextFile);
         file.load(d);
-        team.logExternalAction("Loaded text deque file for " + title);
-        std::cout << "Loaded " << d.size() << " records from " << defaultTextFile << '\n';
+        team.recordHistory("Loaded text deque file for " + title);
+        std::cout << "Loaded " << d.size() << " records from " << defaultTextFile
+                  << " (season statistics are not stored in text role files)\n";
     });
 
-    roleMenu.addItem("Save role deque to binary file (BinaryFile)", [&defaultBinFile](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Save role deque to binary file", [&defaultBinFile](Deque<ConcretePlayer>& d)
     {
         BinaryFile<ConcretePlayer> file(defaultBinFile);
         file.save(d);
         std::cout << "Deque saved to binary file " << defaultBinFile << '\n';
     });
 
-    roleMenu.addItem("Load role deque from binary file (BinaryFile)", [&team, &defaultBinFile, &title](Deque<ConcretePlayer>& d)
+    roleMenu.addItem("Load role deque from binary file", [&team, &defaultBinFile, &title](Deque<ConcretePlayer>& d)
     {
         BinaryFile<ConcretePlayer> file(defaultBinFile);
         file.load(d);
-        team.logExternalAction("Loaded binary deque file for " + title);
+        team.recordHistory("Loaded binary deque file for " + title);
         std::cout << "Loaded " << d.size() << " records from " << defaultBinFile << '\n';
     });
 
@@ -230,44 +232,44 @@ static void loadSingleFileInteractive(Team& team)
 
 static void runFilesSubmenu(Team& team)
 {
-    Menu<Team> fileMenu("Team Files (Text and Binary)", team, "Back");
+    Menu<Team> fileMenu("Team Files", team, "Back");
 
-    fileMenu.addItem("Load ALL role files (players_*.txt + seasons.txt)", [](Team& t)
+    fileMenu.addItem("Load ALL role files", [](Team& t)
     {
         t.loadAllRoleFiles(".", DEFAULT_SEASONS_FILE);
         std::cout << "Loaded players from all players_*.txt files: " << t.size() << '\n';
     });
 
-    fileMenu.addItem("Load ONE players file (choose path + seasons.txt)", [](Team& t)
+    fileMenu.addItem("Load ONE players file", [](Team& t)
     {
         loadSingleFileInteractive(t);
     });
 
-    fileMenu.addItem("Load from binary file (team.bin)", [](Team& t)
+    fileMenu.addItem("Load from binary file", [](Team& t)
     {
         t.loadFromBinary(DEFAULT_BINARY_FILE);
         std::cout << "Loaded players from binary file: " << t.size() << '\n';
     });
 
-    fileMenu.addItem("Save to text files (players*.txt + seasons.txt)", [](Team& t)
+    fileMenu.addItem("Save to text files", [](Team& t)
     {
         t.saveToFile(DEFAULT_PLAYERS_FILE, DEFAULT_SEASONS_FILE);
         std::cout << "Text files updated.\n";
     });
 
-    fileMenu.addItem("Save to binary file (team.bin)", [](Team& t)
+    fileMenu.addItem("Save to binary file", [](Team& t)
     {
         t.saveToBinary(DEFAULT_BINARY_FILE);
         std::cout << "Team saved to binary file " << DEFAULT_BINARY_FILE << '\n';
     });
 
-    fileMenu.addItem("Save per-role report (team_report.txt)", [](Team& t)
+    fileMenu.addItem("Save per-role report", [](Team& t)
     {
         File reportFile("team_report.txt");
         std::ofstream out = reportFile.openWrite();
         out << "=== Team Roster by Role | saved " << Date::today().toString() << " ===\n";
         t.print(out);
-        t.logExternalAction("Generated report team_report.txt");
+        t.recordHistory("Generated report team_report.txt");
         std::cout << "Report saved to team_report.txt\n";
     });
 
@@ -278,11 +280,11 @@ static void askStartupLoad(Team& team)
 {
     std::cout << "=== Hockey Team Player Management System ===\n"
               << "Select initial data source:\n"
-              << " 1. All role files (players_*.txt + " << DEFAULT_SEASONS_FILE << ")\n"
-              << " 2. Single text file (choose path + " << DEFAULT_SEASONS_FILE << ")\n"
-              << " 3. Binary file (" << DEFAULT_BINARY_FILE << ")\n"
-              << " 4. Start with empty roster (manual input)\n";
-    int mode = Input::readInt("Your choice (1-4): ", "LoadMode", 1, 4);
+              << " 1. All role files\n"
+              << " 2. Single text file\n"
+              << " 3. Binary file\n"
+              << " 4. Start with empty roster\n";
+    int mode = Input::readInt("Your choice: ", "LoadMode", 1, 4);
     try
     {
         if (mode == 1)
@@ -313,13 +315,13 @@ static void askExitSave(Team& team)
         return;
     }
     std::cout << "\nSave data before exit?\n"
-              << " 1. To text files (data/players*.txt + data/seasons.txt)\n"
-              << " 2. To binary file (data/team.bin)\n"
-              << " 3. To both formats (text + binary)\n"
+              << " 1. To text files\n"
+              << " 2. To binary file\n"
+              << " 3. To both formats\n"
               << " 0. Exit without saving\n";
     try
     {
-        int choice = Input::readInt("Select option (0-3): ", "ExitSave", 0, 3);
+        int choice = Input::readInt("Select option: ", "ExitSave", 0, 3);
         if (choice == 1 || choice == 3)
         {
             team.saveToFile(DEFAULT_PLAYERS_FILE, DEFAULT_SEASONS_FILE);
@@ -351,48 +353,48 @@ int main()
 
     Menu<Team> mainMenu("Main Menu - Select Player Role", team, "Exit");
 
-    mainMenu.addItem("Goalies (Deque<Goalie>)", [](Team& t)
+    mainMenu.addItem("Goalies", [](Team& t)
     {
         runRoleMenu(t.getGoalies(), t.getGoalieUndo(), t, "Goalies",
                     "deque_goalies.txt", "deque_goalies.bin");
     });
 
-    mainMenu.addItem("Left Defenders (Deque<LeftDefender>)", [](Team& t)
+    mainMenu.addItem("Left Defenders", [](Team& t)
     {
         runRoleMenu(t.getLeftDefenders(), t.getLeftDefenderUndo(), t, "LeftDefenders",
                     "deque_left_defenders.txt", "deque_left_defenders.bin");
     });
 
-    mainMenu.addItem("Right Defenders (Deque<RightDefender>)", [](Team& t)
+    mainMenu.addItem("Right Defenders", [](Team& t)
     {
         runRoleMenu(t.getRightDefenders(), t.getRightDefenderUndo(), t, "RightDefenders",
                     "deque_right_defenders.txt", "deque_right_defenders.bin");
     });
 
-    mainMenu.addItem("Center Forwards (Deque<CenterForward>)", [](Team& t)
+    mainMenu.addItem("Center Forwards", [](Team& t)
     {
         runRoleMenu(t.getCenterForwards(), t.getCenterForwardUndo(), t, "CenterForwards",
                     "deque_center_forwards.txt", "deque_center_forwards.bin");
     });
 
-    mainMenu.addItem("Left Forwards (Deque<LeftForward>)", [](Team& t)
+    mainMenu.addItem("Left Forwards", [](Team& t)
     {
         runRoleMenu(t.getLeftForwards(), t.getLeftForwardUndo(), t, "LeftForwards",
                     "deque_left_forwards.txt", "deque_left_forwards.bin");
     });
 
-    mainMenu.addItem("Right Forwards (Deque<RightForward>)", [](Team& t)
+    mainMenu.addItem("Right Forwards", [](Team& t)
     {
         runRoleMenu(t.getRightForwards(), t.getRightForwardUndo(), t, "RightForwards",
                     "deque_right_forwards.txt", "deque_right_forwards.bin");
     });
 
-    mainMenu.addItem("Files (text and binary modes)", [](Team& t)
+    mainMenu.addItem("Files", [](Team& t)
     {
         runFilesSubmenu(t);
     });
 
-    mainMenu.addItem("Show action history log (STL deque)", [](Team& t)
+    mainMenu.addItem("Show action history log", [](Team& t)
     {
         t.printHistory(std::cout);
     });

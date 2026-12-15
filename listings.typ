@@ -56,7 +56,7 @@
     align(center, strong([Код файла #filename])),
   )
   block(width: 100%, breakable: true, above: 0pt, below: 6pt, {
-    set par(first-line-indent: 0pt, justify: false, leading: 0.48em)
+    set par(first-line-indent: 0pt, justify: false, leading: 0.3em)
     raw(format-listing(read(path)), lang: "cpp", block: true)
   })
 }

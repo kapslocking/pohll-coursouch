@@ -535,6 +535,11 @@ void Player::appendToFile(const std::string& playersPath, const std::string& sea
     }
 }
 
+static std::string fit(const std::string& text, std::size_t width)
+{
+    return text.size() <= width ? text : text.substr(0, width - 1) + ".";
+}
+
 std::string Player::tableHeader()
 {
     std::ostringstream ss;
@@ -560,8 +565,8 @@ std::string Player::tableRow() const
     std::string ptsText = hasField(Field::Points) ? fieldText(Field::Points) : "-";
     std::ostringstream ss;
     ss << padLeft(std::to_string(number), 3) << "   "
-       << padRight(surname, 11) << "   "
-       << padRight(name, 10) << "   "
+       << padRight(fit(surname, 11), 11) << "   "
+       << padRight(fit(name, 10), 10) << "   "
        << padRight(positionToString(position), 15) << "   "
        << padLeft(std::to_string(age()), 4) << "   "
        << padLeft(std::to_string(height), 4) << "   "

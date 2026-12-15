@@ -190,7 +190,7 @@ int Menu<T>::readChoice(std::istream& in, std::ostream& out) const
     std::string line;
     while (true)
     {
-        out << "Select option (0-" << count << "): ";
+        out << "Select option: ";
         if (!std::getline(in, line))
         {
             return 0;

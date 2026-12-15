@@ -1,24 +1,41 @@
-=== Состав команды | сохранено 26.10.2026 ===
-  №   Фамилия     Имя         Амплуа                    Возраст   Рост   Вес   Хват     Статус            Актив   Контракт до    Игры   Очки   Рейтинг
-  1   Лобанов     Артём       вратарь                        25     186    88   правый   в строю           да      30.06.2028      56      -     76.74
- 30   Смирнов     Андрей      вратарь                        29     189    91   левый    в строю           да      30.06.2027     125      -     79.92
- 35   Тихонов     Глеб        вратарь                        21     188    84   левый    в строю           нет     30.06.2027       4      -     73.57
-  4   Карпов      Илья        левый защитник                 31     192    97   левый    в строю           да      31.12.2026     185     96      0.52
-  6   Соколов     Павел       правый защитник                28     186    90   правый   травма            да      30.06.2028     145     63      0.43
- 24   Егоров      Никита      правый нападающий              24     183    85   левый    в строю           да      30.06.2027     180     71      0.39
- 44   Жуков       Денис       правый защитник                25     190    94   правый   в строю           да      30.06.2027     188     96      0.51
- 55   Бондарь     Степан      левый защитник                 32     195   100   левый    в строю           да      30.04.2027     187     95      0.51
- 77   Мельник     Артур       правый защитник                20     180    79   правый   в строю           да      30.06.2028      31      7      0.23
-  9   Волков      Максим      центральный нападающий         30     181    82   правый   в строю           да      30.04.2027     167     83      0.50
- 10   Новиков     Роман       левый нападающий               29     183    86   левый    в строю           да      30.06.2028     183    117      0.64
- 11   Захаров     Кирилл      центральный нападающий         27     178    80   правый   в строю           да      30.06.2027     178    130      0.73
- 13   Громов      Владислав   левый нападающий               25     185    87   левый    дисквалификация   да      30.06.2027     161     71      0.44
- 17   Орлов       Иван        левый нападающий               27     184    86   левый    в строю           да      30.06.2028     180    146      0.81
- 19   Фёдоров     Алексей     центральный нападающий         32     187    92   правый   в строю           да      31.03.2027     185    182      0.98
- 21   Белов       Тимофей     левый защитник                 22     182    83   левый    в строю           да      30.06.2029     102     51      0.50
- 28   Титов       Сергей      правый нападающий              30     190    95   левый    в строю           да      31.12.2026     176     71      0.40
- 37   Рыбаков     Данил       правый нападающий              22     181    81   правый   в строю           нет     30.06.2027      37     12      0.32
- 71   Давыдов     Матвей      левый нападающий               26     184    88   левый    травма            да      30.06.2027     143     53      0.37
- 88   Крылов      Егор        правый нападающий              19     179    76   левый    в строю           нет     30.06.2029       0      0      0.00
+=== Team Roster by Role | saved 15.12.2026 ===
 
-     ВСЕГО: 20
+--- Goalies (3) ---
+ No   Surname       Name         Position           Age    Hgt   Wgt   Hand     Status        Active   ContractEnd     GP    PTS    Rating
+  1   Lobanov       Artem        Goalie              25    186    88   Right    Ready         Yes      30.06.2028      56      -     76.74
+ 30   Smirnov       Andrei       Goalie              29    189    91   Left     Ready         Yes      30.06.2027     125      -     79.92
+ 35   Tikhonov      Gleb         Goalie              21    188    84   Left     Ready         No       30.06.2027       4      -     73.57
+
+--- Left Defenders (3) ---
+ No   Surname       Name         Position           Age    Hgt   Wgt   Hand     Status        Active   ContractEnd     GP    PTS    Rating
+  4   Karpov        Ilya         LeftDefender        31    192    97   Left     Ready         Yes      31.12.2026     185     96      0.52
+ 21   Belov         Timofey      LeftDefender        23    182    83   Left     Ready         Yes      30.06.2029     102     51      0.50
+ 55   Bondar        Stepan       LeftDefender        33    195   100   Left     Ready         Yes      30.04.2027     187     95      0.51
+
+--- Right Defenders (3) ---
+ No   Surname       Name         Position           Age    Hgt   Wgt   Hand     Status        Active   ContractEnd     GP    PTS    Rating
+  6   Sokolov       Pavel        RightDefender       28    186    90   Right    Injured       Yes      30.06.2028     145     63      0.43
+ 44   Zhukov        Denis        RightDefender       26    190    94   Right    Ready         Yes      30.06.2027     188     96      0.51
+ 77   Melnik        Artur        RightDefender       20    180    79   Right    Ready         Yes      30.06.2028      31      7      0.23
+
+--- Center Forwards (3) ---
+ No   Surname       Name         Position           Age    Hgt   Wgt   Hand     Status        Active   ContractEnd     GP    PTS    Rating
+  9   Volkov        Maksim       CenterForward       30    181    82   Right    Ready         Yes      30.04.2027     167     83      0.50
+ 11   Zakharov      Kirill       CenterForward       27    178    80   Right    Ready         Yes      30.06.2027     178    130      0.73
+ 19   Fedorov       Alexei       CenterForward       32    187    92   Right    Ready         Yes      31.03.2027     185    182      0.98
+
+--- Left Forwards (4) ---
+ No   Surname       Name         Position           Age    Hgt   Wgt   Hand     Status        Active   ContractEnd     GP    PTS    Rating
+ 10   Novikov       Roman        LeftForward         29    183    86   Left     Ready         Yes      30.06.2028     183    117      0.64
+ 13   Gromov        Vlad         LeftForward         25    185    87   Left     Suspended     Yes      30.06.2027     161     71      0.44
+ 17   Orlov         Ivan         LeftForward         27    184    86   Left     Ready         Yes      30.06.2028     180    146      0.81
+ 71   Davydov       Matvey       LeftForward         26    184    88   Left     Injured       Yes      30.06.2027     143     53      0.37
+
+--- Right Forwards (4) ---
+ No   Surname       Name         Position           Age    Hgt   Wgt   Hand     Status        Active   ContractEnd     GP    PTS    Rating
+ 24   Egorov        Nikita       RightForward        24    183    85   Left     Ready         Yes      30.06.2027     180     71      0.39
+ 28   Titov         Sergei       RightForward        30    190    95   Left     Ready         Yes      31.12.2026     176     71      0.40
+ 37   Rybakov       Danil        RightForward        22    181    81   Right    Ready         No       30.06.2027      37     12      0.32
+ 88   Krylov        Egor         RightForward        19    179    76   Left     Ready         No       30.06.2029       0      0      0.00
+
+     TOTAL: 20

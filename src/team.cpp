@@ -32,10 +32,10 @@ static bool matchTextValue(const std::string& lhs, Op op, const std::string& rhs
     return false;
 }
 
-template <typename T>
-static typename Deque<T>::Iterator findByNumberIter(Deque<T>& deq, int number)
+template <typename D>
+static auto findByNumberIter(D& deq, int number)
 {
-    return Algorithms::findIf(deq.begin(), deq.end(), [number](const T& item)
+    return Algorithms::findIf(deq.begin(), deq.end(), [number](const auto& item)
     {
         return item.getNumber() == number;
     });
@@ -210,9 +210,31 @@ void Team::recordHistory(const std::string& entry)
     actionHistory.push_back(entry);
 }
 
-void Team::logExternalAction(const std::string& description)
+template <typename Fn>
+bool Team::withRole(Position pos, Fn fn)
 {
-    recordHistory(description);
+    switch (pos)
+    {
+        case Position::Goalie:
+            fn(goalies, goalieUndo);
+            return true;
+        case Position::LeftDefender:
+            fn(leftDefenders, leftDefenderUndo);
+            return true;
+        case Position::RightDefender:
+            fn(rightDefenders, rightDefenderUndo);
+            return true;
+        case Position::CenterForward:
+            fn(centerForwards, centerForwardUndo);
+            return true;
+        case Position::LeftForward:
+            fn(leftForwards, leftForwardUndo);
+            return true;
+        case Position::RightForward:
+            fn(rightForwards, rightForwardUndo);
+            return true;
+    }
+    return false;
 }
 
 Deque<Goalie>& Team::getGoalies() noexcept
@@ -307,12 +329,12 @@ Stack<UndoRecord<RightForward>>& Team::getRightForwardUndo() noexcept
 
 bool Team::hasNumber(int number) const noexcept
 {
-    return dequeHasNumber(goalies, number) ||
-           dequeHasNumber(leftDefenders, number) ||
-           dequeHasNumber(rightDefenders, number) ||
-           dequeHasNumber(centerForwards, number) ||
-           dequeHasNumber(leftForwards, number) ||
-           dequeHasNumber(rightForwards, number);
+    return findByNumberIter(goalies, number) != goalies.end() ||
+           findByNumberIter(leftDefenders, number) != leftDefenders.end() ||
+           findByNumberIter(rightDefenders, number) != rightDefenders.end() ||
+           findByNumberIter(centerForwards, number) != centerForwards.end() ||
+           findByNumberIter(leftForwards, number) != leftForwards.end() ||
+           findByNumberIter(rightForwards, number) != rightForwards.end();
 }
 
 int Team::size() const noexcept
@@ -336,11 +358,6 @@ void Team::clear() noexcept
     leftForwardUndo.clear();
     rightForwardUndo.clear();
     actionHistory.clear();
-}
-
-const std::deque<std::string>& Team::getActionHistory() const noexcept
-{
-    return actionHistory;
 }
 
 void Team::printHistory(std::ostream& out) const
@@ -643,51 +660,12 @@ void Team::loadPlayersFileInto(Team& target, const std::string& playersPath)
             }
             Position pos = positionFromString(cols[4]);
             std::istringstream ss(clean);
-            switch (pos)
+            target.withRole(pos, [&](auto& deq, auto& undo)
             {
-                case Position::Goalie:
-                {
-                    Goalie item;
-                    ss >> item;
-                    target.addToRole(target.goalies, target.goalieUndo, item, false);
-                    break;
-                }
-                case Position::LeftDefender:
-                {
-                    LeftDefender item;
-                    ss >> item;
-                    target.addToRole(target.leftDefenders, target.leftDefenderUndo, item, false);
-                    break;
-                }
-                case Position::RightDefender:
-                {
-                    RightDefender item;
-                    ss >> item;
-                    target.addToRole(target.rightDefenders, target.rightDefenderUndo, item, false);
-                    break;
-                }
-                case Position::CenterForward:
-                {
-                    CenterForward item;
-                    ss >> item;
-                    target.addToRole(target.centerForwards, target.centerForwardUndo, item, false);
-                    break;
-                }
-                case Position::LeftForward:
-                {
-                    LeftForward item;
-                    ss >> item;
-                    target.addToRole(target.leftForwards, target.leftForwardUndo, item, false);
-                    break;
-                }
-                case Position::RightForward:
-                {
-                    RightForward item;
-                    ss >> item;
-                    target.addToRole(target.rightForwards, target.rightForwardUndo, item, false);
-                    break;
-                }
-            }
+                std::decay_t<decltype(*deq.begin())> item;
+                ss >> item;
+                target.addToRole(deq, undo, item, false);
+            });
         }
         catch (const AppException& ex)
         {
@@ -754,6 +732,7 @@ void Team::loadFromFile(const std::string& playersPath, const std::string& seaso
     Team loaded;
     loadPlayersFileInto(loaded, playersPath);
     loadSeasonsInto(loaded, seasonsPath, ignoreUnknownSeasons);
+    loaded.actionHistory = std::move(actionHistory);
     *this = std::move(loaded);
     recordHistory("Loaded file " + playersPath + " (" + std::to_string(size()) + " players)");
 }
@@ -791,6 +770,7 @@ void Team::loadAllRoleFiles(const std::string& dataDir, const std::string& seaso
         loadPlayersFileInto(loaded, path);
     }
     loadSeasonsInto(loaded, seasonsPath, true);
+    loaded.actionHistory = std::move(actionHistory);
     *this = std::move(loaded);
     recordHistory("Loaded " + std::to_string(files.size()) + " players_*.txt files (" +
                   std::to_string(size()) + " players)");
@@ -874,55 +854,18 @@ void Team::loadFromBinary(const std::string& binaryPath)
     {
         int posTag = 0;
         binReadPod(in, posTag);
-        Position pos = static_cast<Position>(posTag);
-        switch (pos)
+        bool known = loaded.withRole(static_cast<Position>(posTag), [&](auto& deq, auto& undo)
         {
-            case Position::Goalie:
-            {
-                Goalie item;
-                item.readBinary(in);
-                loaded.addToRole(loaded.goalies, loaded.goalieUndo, item, false);
-                break;
-            }
-            case Position::LeftDefender:
-            {
-                LeftDefender item;
-                item.readBinary(in);
-                loaded.addToRole(loaded.leftDefenders, loaded.leftDefenderUndo, item, false);
-                break;
-            }
-            case Position::RightDefender:
-            {
-                RightDefender item;
-                item.readBinary(in);
-                loaded.addToRole(loaded.rightDefenders, loaded.rightDefenderUndo, item, false);
-                break;
-            }
-            case Position::CenterForward:
-            {
-                CenterForward item;
-                item.readBinary(in);
-                loaded.addToRole(loaded.centerForwards, loaded.centerForwardUndo, item, false);
-                break;
-            }
-            case Position::LeftForward:
-            {
-                LeftForward item;
-                item.readBinary(in);
-                loaded.addToRole(loaded.leftForwards, loaded.leftForwardUndo, item, false);
-                break;
-            }
-            case Position::RightForward:
-            {
-                RightForward item;
-                item.readBinary(in);
-                loaded.addToRole(loaded.rightForwards, loaded.rightForwardUndo, item, false);
-                break;
-            }
-            default:
-                throw FileException(108, binaryPath, 0, "Unknown position tag in binary team file");
+            std::decay_t<decltype(*deq.begin())> item;
+            item.readBinary(in);
+            loaded.addToRole(deq, undo, item, false);
+        });
+        if (!known)
+        {
+            throw FileException(108, binaryPath, 0, "Unknown position tag in binary team file");
         }
     }
+    loaded.actionHistory = std::move(actionHistory);
     *this = std::move(loaded);
     recordHistory("Loaded binary file (" + std::to_string(size()) + " players)");
 }
@@ -945,29 +888,33 @@ void Team::saveReportToFile(const Deque<T>& deq, const std::string& header, cons
 }
 
 template <typename T>
-bool Team::dequeHasNumber(const Deque<T>& deq, int number) noexcept
+Field Team::readApplicableField(const char* listTitle, const char* code)
 {
-    for (typename Deque<T>::ConstIterator it = deq.cbegin(); it != deq.cend(); ++it)
+    T sample;
+    std::cout << "\n" << listTitle << ":\n";
+    for (int i = 1; i <= FIELD_COUNT; ++i)
     {
-        if (it->getNumber() == number)
+        if (sample.hasField(static_cast<Field>(i)))
         {
-            return true;
+            std::cout << " " << std::setw(2) << i << ". " << fieldName(static_cast<Field>(i)) << '\n';
         }
     }
-    return false;
+    while (true)
+    {
+        int choice = Input::readInt("Select field (1-" + std::to_string(FIELD_COUNT) + "): ",
+                                    code, 1, FIELD_COUNT);
+        if (sample.hasField(static_cast<Field>(choice)))
+        {
+            return static_cast<Field>(choice);
+        }
+        std::cout << "This field is not available for the role.\n";
+    }
 }
 
 template <typename T>
 Deque<T> Team::findStepInDeque(const Deque<T>& deq, const std::string& roleTitle, const std::string& criteria)
 {
-    std::cout << "\nAvailable search fields:\n";
-    for (int i = 1; i <= FIELD_COUNT; ++i)
-    {
-        std::cout << " " << std::setw(2) << i << ". " << fieldName(static_cast<Field>(i)) << '\n';
-    }
-    int fieldChoice = Input::readInt("Select field (1-" + std::to_string(FIELD_COUNT) + "): ",
-                                     "SearchField", 1, FIELD_COUNT);
-    Field field = static_cast<Field>(fieldChoice);
+    Field field = readApplicableField<T>("Available search fields", "SearchField");
 
     std::cout << "\nComparison operators:\n"
               << " 1. = (equal)\n"
@@ -1013,10 +960,17 @@ Deque<T> Team::findStepInDeque(const Deque<T>& deq, const std::string& roleTitle
 template <typename T>
 void Team::printRole(const Deque<T>& deq, std::ostream& out)
 {
-    out << Player::tableHeader() << '\n';
-    for (typename Deque<T>::ConstIterator it = deq.cbegin(); it != deq.cend(); ++it)
+    if (deq.empty())
     {
-        out << it->tableRow() << '\n';
+        out << "No players found.\n";
+    }
+    else
+    {
+        out << Player::tableHeader() << '\n';
+        for (typename Deque<T>::ConstIterator it = deq.cbegin(); it != deq.cend(); ++it)
+        {
+            out << it->tableRow() << '\n';
+        }
     }
     out << "\n     TOTAL: " << deq.size() << '\n';
 }
@@ -1051,10 +1005,15 @@ void Team::removeFromRole(Deque<T>& deq, Stack<UndoRecord<T>>& undoStack, int nu
         throw ContainerException(211, number, "Player with this number not found in this role");
     }
     T snapshot = *it;
+    int index = 0;
+    for (typename Deque<T>::Iterator pos = deq.begin(); pos != it; ++pos)
+    {
+        ++index;
+    }
     deq.erase(it);
     std::string desc = "Removed player #" + std::to_string(snapshot.getNumber()) +
                        " " + snapshot.getSurname() + " " + snapshot.getName();
-    undoStack.push(UndoRecord<T>::makeRemove(snapshot, "Undid: " + desc));
+    undoStack.push(UndoRecord<T>::makeRemove(snapshot, index, "Undid: " + desc));
     recordHistory(desc);
 }
 
@@ -1214,14 +1173,7 @@ Deque<T> Team::findInRole(const Deque<T>& deq, const std::string& roleTitle)
 template <typename T>
 Deque<T> Team::sortRole(const Deque<T>& deq, const std::string& roleTitle)
 {
-    std::cout << "\nAvailable sort fields:\n";
-    for (int i = 1; i <= FIELD_COUNT; ++i)
-    {
-        std::cout << " " << std::setw(2) << i << ". " << fieldName(static_cast<Field>(i)) << '\n';
-    }
-    int fieldChoice = Input::readInt("Select field (1-" + std::to_string(FIELD_COUNT) + "): ",
-                                     "SortField", 1, FIELD_COUNT);
-    Field field = static_cast<Field>(fieldChoice);
+    Field field = readApplicableField<T>("Available sort fields", "SortField");
     bool ascending = Input::readBool("Sort ascending? (yes/no): ");
 
     std::vector<T> players;
@@ -1275,7 +1227,7 @@ Deque<T> Team::findBestWorstInRole(const Deque<T>& deq, const std::string& roleT
     for (int i = 1; i <= FIELD_COUNT; ++i)
     {
         Field f = static_cast<Field>(i);
-        if (isNumericField(f) && sample.hasField(f))
+        if (isNumericField(f) && sample.hasField(f) && f != Field::Number && f != Field::Age)
         {
             available.push_back(f);
         }
@@ -1369,13 +1321,17 @@ Deque<T> Team::findBestWorstInRole(const Deque<T>& deq, const std::string& roleT
     std::cout << "\n=== " << header << " ===\n";
     for (int i = 0; i < limit; ++i)
     {
-        const T& p = players[static_cast<std::size_t>(i)];
-        result.pushBack(p);
-        std::cout << " " << (i + 1) << ". #" << p.getNumber() << " "
-                  << p.getSurname() << " " << p.getName();
-        for (Field f : selected)
+        result.pushBack(players[static_cast<std::size_t>(i)]);
+    }
+    printRole(result, std::cout);
+    std::cout << "\nSelected metrics:\n";
+    for (typename Deque<T>::ConstIterator it = result.cbegin(); it != result.cend(); ++it)
+    {
+        std::cout << " " << padLeft("#" + std::to_string(it->getNumber()), 4) << "  "
+                  << padRight(it->getSurname(), 11);
+        for (std::size_t k = 0; k < selected.size(); ++k)
         {
-            std::cout << " | " << fieldName(f) << ": " << p.fieldText(f);
+            std::cout << (k == 0 ? "" : " | ") << fieldName(selected[k]) << ": " << it->fieldText(selected[k]);
         }
         std::cout << '\n';
     }
@@ -1437,15 +1393,19 @@ void Team::suggestReplacementInRole(const Deque<T>& deq, int number)
               << ", rating: " << formatTwo(targetRating) << ") ===\n";
 
     std::size_t topLimit = candidates.size() < 3 ? candidates.size() : 3;
+    Deque<T> top;
     for (std::size_t i = 0; i < topLimit; ++i)
     {
-        const T& cand = candidates[i];
-        double delta = cand.rating() - targetRating;
-        std::cout << " " << (i + 1) << ". #" << cand.getNumber() << " "
-                  << cand.getSurname() << " " << cand.getName()
-                  << " | Status: " << statusToString(cand.getStatus())
-                  << " | Rating: " << formatTwo(cand.rating())
-                  << " | Delta: " << (delta >= 0.0 ? "+" : "") << formatTwo(delta) << '\n';
+        top.pushBack(candidates[i]);
+    }
+    printRole(top, std::cout);
+    std::cout << "\nRating difference from #" << target.getNumber() << ":\n";
+    for (std::size_t i = 0; i < topLimit; ++i)
+    {
+        double delta = candidates[i].rating() - targetRating;
+        std::cout << " " << padLeft("#" + std::to_string(candidates[i].getNumber()), 4) << "  "
+                  << padRight(candidates[i].getSurname(), 11)
+                  << (delta >= 0.0 ? "+" : "") << formatTwo(delta) << '\n';
     }
 }
 

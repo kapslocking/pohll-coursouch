@@ -159,13 +159,15 @@ std::string Goalie::dynamicsText(int first, int second) const
     double diff = r2 - r1;
 
     std::ostringstream ss;
-    ss << " Season    Games   Minutes   Shots    GoalsAgainst  Shutouts    GAA      SV%    Rating\n";
+    ss << " " << padRight("Season", 8) << padLeft("Games", 6) << padLeft("Minutes", 9)
+       << padLeft("Shots", 9) << padLeft("GoalsAgainst", 14) << padLeft("Shutouts", 10)
+       << padLeft("GAA", 9) << padLeft("SV%", 9) << padLeft("Rating", 10) << '\n';
     ss << " " << padRight(seasonLabel(a.getYear()), 8)
        << padLeft(std::to_string(a.getGames()), 6)
        << padLeft(std::to_string(a.getMinutes()), 9)
        << padLeft(std::to_string(a.getShots()), 9)
-       << padLeft(std::to_string(a.getGoalsAgainst()), 12)
-       << padLeft(std::to_string(a.getShutouts()), 8)
+       << padLeft(std::to_string(a.getGoalsAgainst()), 14)
+       << padLeft(std::to_string(a.getShutouts()), 10)
        << padLeft(formatTwo(a.gaa()), 9)
        << padLeft(formatTwo(a.savePercent()), 9)
        << padLeft(formatTwo(r1), 10) << '\n';
@@ -173,8 +175,8 @@ std::string Goalie::dynamicsText(int first, int second) const
        << padLeft(std::to_string(b.getGames()), 6)
        << padLeft(std::to_string(b.getMinutes()), 9)
        << padLeft(std::to_string(b.getShots()), 9)
-       << padLeft(std::to_string(b.getGoalsAgainst()), 12)
-       << padLeft(std::to_string(b.getShutouts()), 8)
+       << padLeft(std::to_string(b.getGoalsAgainst()), 14)
+       << padLeft(std::to_string(b.getShutouts()), 10)
        << padLeft(formatTwo(b.gaa()), 9)
        << padLeft(formatTwo(b.savePercent()), 9)
        << padLeft(formatTwo(r2), 10) << '\n';

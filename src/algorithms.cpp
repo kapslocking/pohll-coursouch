@@ -61,19 +61,4 @@ void Algorithms::sort(It first, It last, Compare comp)
     }
 }
 
-template <typename It, typename Pred>
-auto Algorithms::collectPointersIf(It first, It last, Pred pred)
-    -> std::vector<typename std::iterator_traits<It>::pointer>
-{
-    std::vector<typename std::iterator_traits<It>::pointer> result;
-    for (; first != last; ++first)
-    {
-        if (pred(*first))
-        {
-            result.push_back(&(*first));
-        }
-    }
-    return result;
-}
-
 #endif

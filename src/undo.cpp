@@ -10,15 +10,17 @@ UndoRecord<T>::UndoRecord()
     : kind(UndoKind::Add),
       targetNumber(0),
       snapshot(),
+      index(0),
       description()
 {
 }
 
 template <typename T>
-UndoRecord<T>::UndoRecord(UndoKind kind, int targetNumber, const T& snapshot, const std::string& description)
+UndoRecord<T>::UndoRecord(UndoKind kind, int targetNumber, const T& snapshot, const std::string& description, int index)
     : kind(kind),
       targetNumber(targetNumber),
       snapshot(snapshot),
+      index(index),
       description(description)
 {
 }
@@ -30,9 +32,9 @@ UndoRecord<T> UndoRecord<T>::makeAdd(int addedNumber, const std::string& desc)
 }
 
 template <typename T>
-UndoRecord<T> UndoRecord<T>::makeRemove(const T& removedPlayer, const std::string& desc)
+UndoRecord<T> UndoRecord<T>::makeRemove(const T& removedPlayer, int index, const std::string& desc)
 {
-    return UndoRecord<T>(UndoKind::Remove, removedPlayer.getNumber(), removedPlayer, desc);
+    return UndoRecord<T>(UndoKind::Remove, removedPlayer.getNumber(), removedPlayer, desc, index);
 }
 
 template <typename T>
@@ -83,7 +85,7 @@ void UndoRecord<T>::apply(Deque<T>& deq) const
     }
     if (kind == UndoKind::Remove)
     {
-        deq.pushBack(snapshot);
+        deq.insertAt(index < deq.size() ? index : deq.size(), snapshot);
         return;
     }
     int num = targetNumber;

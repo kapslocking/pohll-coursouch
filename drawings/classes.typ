@@ -84,6 +84,11 @@
   fill: rgb("#000000"), stroke: 0.75pt + rgb("#000000"),
   (x, y), (x - 6pt, y - 3.5pt), (x - 12pt, y), (x - 6pt, y + 3.5pt),
 ))
+#let _comp-up(x, y) = place(polygon(
+  fill: rgb("#000000"), stroke: 0.75pt + rgb("#000000"),
+  (x, y), (x - 3.5pt, y - 6pt), (x, y - 12pt), (x + 3.5pt, y - 6pt),
+))
+#let _mult(x, y, t) = place(dx: x, dy: y, text(size: 8.2pt, t))
 #let _comp-right(x, y) = place(polygon(
   fill: rgb("#000000"), stroke: 0.75pt + rgb("#000000"),
   (x, y), (x + 6pt, y - 3.5pt), (x + 12pt, y), (x + 6pt, y + 3.5pt),
@@ -144,19 +149,14 @@
     ), (
       ("+ File(...)", false, false),
       ("+ getPath(): const std::string&", false, false),
-      ("+ setPath(...): void", false, false),
-      ("+ exists(): bool", false, false),
       ("+ openWrite(...): std::ofstream", false, false),
       ("+ openRead(...): std::ifstream", false, false),
-      ("+ writeText(...): void", false, false),
-      ("+ readLines(): std::vector<std::string>", false, false),
     ))
 
     _class(15pt, 495pt, 255pt, none, "TextFile", false, (), (
       ("+ TextFile(...)", false, false),
       ("+ save(...): void", false, false),
       ("+ load(...): void", false, false),
-      ("+ append(...): void", false, false),
     ), hide-attrs: true)
     _corner(235pt, 484pt, 35pt, 18pt, "T")
 
@@ -167,10 +167,10 @@
     ), hide-attrs: true)
     _corner(515pt, 484pt, 35pt, 18pt, "T")
 
-    // Наследование TextFile, BinaryFile -> File (File bottom = 440)
+    // Наследование TextFile, BinaryFile -> File (File bottom = 388)
     _edge((142pt, 495pt), (142pt, 470pt), (422pt, 470pt), (422pt, 495pt))
-    _edge((272pt, 470pt), (272pt, 440pt))
-    _inherit-up(272pt, 440pt)
+    _edge((272pt, 470pt), (272pt, 388pt))
+    _inherit-up(272pt, 388pt)
 
     // =========================================================================
     // 3. ШАБЛОННЫЕ КОНТЕЙНЕРЫ, ИТЕРАТОРЫ, АЛГОРИТМЫ, МЕНЮ, UNDO (низ-лево)
@@ -212,6 +212,7 @@
     _edge((265pt, 650pt), (300pt, 650pt))
     _comp-right(265pt, 650pt)
     _open-right(300pt, 650pt)
+    _mult(272pt, 635pt, "0..*")
 
     _class(300pt, 725pt, 240pt, none, "DequeIterator", false, (
       ("- current: DequeNode<T>*", false, false),
@@ -239,8 +240,11 @@
       ("+ operator++(): ConstDequeIterator&", false, false),
       ("+ operator--(): ConstDequeIterator&", false, false),
       ("+ operator==(...): bool", false, false),
+      ("+ operator!=(...): bool", false, false),
     ))
     _corner(505pt, 889pt, 35pt, 18pt, "T")
+    _dashed-edge((300pt, 908pt), (265pt, 908pt))
+    _open-left(265pt, 908pt)
 
     _class(15pt, 940pt, 250pt, none, "Stack", false, (
       ("- data: T*", false, false),
@@ -261,6 +265,7 @@
       ("- kind: UndoKind", false, false),
       ("- targetNumber: int", false, false),
       ("- snapshot: T", false, false),
+      ("- index: int", false, false),
       ("- description: std::string", false, false),
     ), (
       ("+ makeAdd(...): UndoRecord<T>", true, false),
@@ -276,7 +281,6 @@
       ("+ countIf(...): int", true, false),
       ("+ forEach(...): void", true, false),
       ("+ sort(...): void", true, false),
-      ("+ collectPointersIf(...): vector", true, false),
     ), hide-attrs: true)
 
     _class(300pt, 1180pt, 240pt, none, "Menu", false, (
@@ -290,6 +294,10 @@
       ("+ run(...): void", false, false),
     ))
     _corner(505pt, 1169pt, 35pt, 18pt, "T")
+    _edge((540pt, 1260pt), (1710pt, 1260pt), (1710pt, 990pt))
+    _comp-right(540pt, 1260pt)
+    _edge((1706.5pt, 997pt), (1710pt, 990pt), (1713.5pt, 997pt))
+    _mult(1718pt, 995pt, "0..*")
 
     // =========================================================================
     // 4. СТРУКТУРЫ ДАТЫ И СЕЗОНОВ + 4-УРОВНЕВАЯ ИЕРАРХИЯ ИГРОКОВ (центр)
@@ -350,6 +358,7 @@
     _edge((845pt, 110pt), (800pt, 110pt))
     _comp-left(845pt, 110pt)
     _open-left(800pt, 110pt)
+    _mult(808pt, 95pt, "2")
 
     _class(590pt, 255pt, 210pt, none, "GoalieSeason", false, (
       ("- year: int", false, false),
@@ -385,13 +394,13 @@
       ("- shots: int", false, false),
       ("- goalsAgainst: int", false, false),
       ("- shutouts: int", false, false),
-      ("- seasons: GoalieSeason*", false, false),
-      ("- seasonsCapacity: int", false, false),
+      ("- seasons: std::vector<GoalieSeason>", false, false),
     ), (
       ("+ Goalie(...)", false, false),
       ("+ gaa(): double", false, false),
       ("+ savePercent(): double", false, false),
       ("+ addSeason(...): void", false, false),
+      ("+ removeSeason(...): void", false, false),
       ("+ operator+=(...): Goalie&", false, false),
       ("+ bestSeason(): int", false, false),
       ("+ rating(): double", false, false),
@@ -403,18 +412,20 @@
 
     // Композиция Goalie -> GoalieSeason (GoalieSeason bottom = 431)
     _edge((695pt, 540pt), (695pt, 431pt))
+    _comp-up(695pt, 540pt)
     _edge((691.5pt, 438pt), (695pt, 431pt), (698.5pt, 438pt))
+    _mult(703pt, 436pt, "0..*")
 
     _class(995pt, 540pt, 260pt, "«abstract»", "FieldPlayer", true, (
       ("# goals: int", false, false),
       ("# assists: int", false, false),
-      ("# seasons: SkaterSeason*", false, false),
-      ("# seasonsCapacity: int", false, false),
+      ("# seasons: std::vector<SkaterSeason>", false, false),
     ), (
       ("+ FieldPlayer(...)", false, false),
       ("+ points(): int", false, false),
       ("+ pointsPerGame(): double", false, false),
       ("+ addSeason(...): void", false, false),
+      ("+ removeSeason(...): void", false, false),
       ("+ operator+=(...): FieldPlayer&", false, false),
       ("+ bestSeason(): int", false, false),
       ("+ write(...): void", false, false),
@@ -425,7 +436,9 @@
 
     // Композиция FieldPlayer -> SkaterSeason (SkaterSeason bottom = 405)
     _edge((1255pt, 595pt), (1320pt, 595pt), (1320pt, 405pt))
+    _comp-right(1255pt, 595pt)
     _edge((1316.5pt, 412pt), (1320pt, 405pt), (1323.5pt, 412pt))
+    _mult(1328pt, 410pt, "0..*")
 
     // Наследование Level 2 -> Player (Player bottom = 490)
     _edge((745pt, 540pt), (745pt, 515pt), (1125pt, 515pt), (1125pt, 540pt))
@@ -530,6 +543,7 @@
       ("+ printRole(...): void", true, false),
       ("+ addToRole(...): void", false, false),
       ("+ removeFromRole(...): void", false, false),
+      ("+ removeSeasonInRole(...): void", false, false),
       ("+ editInRole(...): void", false, false),
       ("+ addSeasonInRole(...): void", false, false),
       ("+ findInRole(...): Deque<T>", true, false),
@@ -539,6 +553,8 @@
       ("+ showRatingChangeInRole(...): void", true, false),
       ("+ undoRole(...): void", false, false),
       ("+ print(...): void", false, false),
+      ("+ recordHistory(...): void", false, false),
+      ("+ printHistory(...): void", false, false),
       ("+ loadFromFile(...): void", false, false),
       ("+ loadAllRoleFiles(...): void", false, false),
       ("+ saveToFile(...): void", false, false),

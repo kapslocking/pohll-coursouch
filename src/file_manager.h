@@ -20,15 +20,9 @@ public:
     virtual ~File() = default;
 
     const std::string& getPath() const;
-    void setPath(const std::string& path);
-
-    bool exists() const;
 
     std::ofstream openWrite(std::ios::openmode mode = std::ios::out | std::ios::trunc) const;
     std::ifstream openRead(std::ios::openmode mode = std::ios::in) const;
-
-    void writeText(const std::string& content, bool append = false) const;
-    std::vector<std::string> readLines() const;
 };
 
 template <typename T>
@@ -39,7 +33,6 @@ public:
 
     void save(const Deque<T>& deq) const;
     void load(Deque<T>& deq) const;
-    void append(const T& item) const;
 };
 
 template <typename T>

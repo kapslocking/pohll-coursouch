@@ -19,14 +19,15 @@ private:
     UndoKind kind;
     int targetNumber;
     T snapshot;
+    int index;
     std::string description;
 
 public:
     UndoRecord();
-    UndoRecord(UndoKind kind, int targetNumber, const T& snapshot, const std::string& description);
+    UndoRecord(UndoKind kind, int targetNumber, const T& snapshot, const std::string& description, int index = 0);
 
     static UndoRecord<T> makeAdd(int addedNumber, const std::string& desc);
-    static UndoRecord<T> makeRemove(const T& removedPlayer, const std::string& desc);
+    static UndoRecord<T> makeRemove(const T& removedPlayer, int index, const std::string& desc);
     static UndoRecord<T> makeEdit(int currentNumber, const T& beforePlayer, const std::string& desc);
 
     UndoKind getKind() const noexcept;

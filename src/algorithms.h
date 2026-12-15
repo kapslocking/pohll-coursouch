@@ -19,10 +19,6 @@ public:
 
     template <typename It, typename Compare>
     static void sort(It first, It last, Compare comp);
-
-    template <typename It, typename Pred>
-    static auto collectPointersIf(It first, It last, Pred pred)
-        -> std::vector<typename std::iterator_traits<It>::pointer>;
 };
 
 #endif

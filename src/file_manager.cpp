@@ -13,17 +13,6 @@ const std::string& File::getPath() const
     return filePath;
 }
 
-void File::setPath(const std::string& path)
-{
-    filePath = path;
-}
-
-bool File::exists() const
-{
-    std::ifstream in(filePath);
-    return in.is_open();
-}
-
 std::ofstream File::openWrite(std::ios::openmode mode) const
 {
     std::ofstream out(filePath, mode);
@@ -44,29 +33,6 @@ std::ifstream File::openRead(std::ios::openmode mode) const
         throw FileException(code, filePath, 0, "Failed to open file for reading");
     }
     return in;
-}
-
-void File::writeText(const std::string& content, bool append) const
-{
-    std::ios::openmode mode = std::ios::out | (append ? std::ios::app : std::ios::trunc);
-    std::ofstream out = openWrite(mode);
-    out << content;
-    if (!out.good())
-    {
-        throw FileException(105, filePath, 0, "Failed to write to file");
-    }
-}
-
-std::vector<std::string> File::readLines() const
-{
-    std::ifstream in = openRead();
-    std::vector<std::string> lines;
-    std::string line;
-    while (std::getline(in, line))
-    {
-        lines.push_back(line);
-    }
-    return lines;
 }
 
 template <typename T>
@@ -117,17 +83,6 @@ void TextFile<T>::load(Deque<T>& deq) const
         loaded.pushBack(item);
     }
     deq = static_cast<Deque<T>&&>(loaded);
-}
-
-template <typename T>
-void TextFile<T>::append(const T& item) const
-{
-    std::ofstream out = openWrite(std::ios::out | std::ios::app);
-    out << item << '\n';
-    if (!out.good())
-    {
-        throw FileException(105, filePath, 0, "Failed to append to text file");
-    }
 }
 
 template <typename T>

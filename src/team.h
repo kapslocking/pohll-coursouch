@@ -43,11 +43,11 @@ private:
     template <typename T>
     static void saveReportToFile(const Deque<T>& deq, const std::string& header, const char* defaultFile);
 
-    void recordHistory(const std::string& entry);
+    template <typename Fn>
+    bool withRole(Position pos, Fn fn);
 
     template <typename T>
-    static bool dequeHasNumber(const Deque<T>& deq, int number) noexcept;
-
+    static Field readApplicableField(const char* listTitle, const char* code);
     template <typename T>
     static Deque<T> findStepInDeque(const Deque<T>& deq, const std::string& roleTitle, const std::string& criteria);
 
@@ -84,9 +84,8 @@ public:
     int size() const noexcept;
     void clear() noexcept;
 
-    const std::deque<std::string>& getActionHistory() const noexcept;
+    void recordHistory(const std::string& entry);
     void printHistory(std::ostream& out = std::cout) const;
-    void logExternalAction(const std::string& description);
 
     template <typename T>
     static void printRole(const Deque<T>& deq, std::ostream& out = std::cout);

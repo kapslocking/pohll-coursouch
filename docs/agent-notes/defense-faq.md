@@ -105,8 +105,8 @@ explicit DequeNode(T&& value)
 
 ## 8. Иерархия классов для работы с файлами (`src/file_manager.{h,cpp}`, ЛР №6)
 
-- **`File`** (базовый класс, реализация в `src/file_manager.cpp`) — хранит путь `filePath`, проверяет `exists()`, безопасно открывает потоки `openWrite()` / `openRead()` (при ошибке сразу кидает `FileException`), умеет `writeText()` и `readLines()`.
-- **`TextFile<T> : public File`** (`src/file_manager.h`) — текстовое сохранение `save(const Deque<T>&)`, загрузка `load(Deque<T>&)` (через `operator<<`/`operator>>`, с пропуском `#`-комментариев и номером строки в `FileException`) и дозапись `append(const T&)`.
+- **`File`** (базовый класс, реализация в `src/file_manager.cpp`) — хранит путь `filePath`, безопасно открывает потоки `openWrite()` / `openRead()` (при ошибке сразу кидает `FileException`).
+- **`TextFile<T> : public File`** (`src/file_manager.h`) — текстовое сохранение `save(const Deque<T>&)`, загрузка `load(Deque<T>&)` (через `operator<<`/`operator>>`, с пропуском `#`-комментариев и номером строки в `FileException`).
 - **`BinaryFile<T> : public File`** (`src/file_manager.h`) — бинарное сохранение и загрузка `Deque<T>` (заголовок `HDEQ` + версия + количество + `writeBinary`/`readBinary`).
 - Вся работа с файлами в `Team`, `Player` и `main.cpp` идёт через эти классы.
 
